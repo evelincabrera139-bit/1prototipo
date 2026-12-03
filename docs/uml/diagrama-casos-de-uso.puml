@@ -1,0 +1,12 @@
+@startuml diagrama-casos-de-uso
+' Diagrama de CASOS DE USO · Patrón Prototype · Cafetería The Bear
+' Exportación: diagrama-casos-de-uso.png / diagrama-casos-de-uso.svg
+title Diagrama de casos de uso · Prototype
+left to right direction
+skinparam shadowing false
+actor Panadero
+rectangle "Sistema Cafetería The Bear" {
+  usecase "CU-05 Hornear un lote a partir\nde la pieza modelo\n<<Prototype>>" as CU05
+}
+Panadero -- CU05
+@enduml

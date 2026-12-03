@@ -1,0 +1,104 @@
+@startuml diagrama-clases
+' =====================================================================
+' Diagrama de CLASES · Patrón Prototype (GoF) · Cafetería The Bear
+' Caso de uso CU-05: hornear un lote a partir de la pieza modelo.
+' Los estereotipos «...» indican el ROL de cada clase en el patrón.
+' Exportación: diagrama-clases.png / diagrama-clases.svg
+' =====================================================================
+title Prototype · Vitrina de pan dulce (roles del patrón)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F6EFE6
+  BorderColor #6B4226
+  HeaderBackgroundColor #6B4226
+  FontColor #2A170D
+}
+skinparam ArrowColor #4A3426
+
+package "com.thebear.cafeteria.prototipo" {
+
+  interface "Prototipo<T>" as Prototipo <<Prototype>> {
+    + clonar() : T
+  }
+
+  abstract class PanDulce <<Prototipo>> {
+    - nombre : String
+    - precio : BigDecimal
+    - gramos : int
+    - minutosHorneado : int
+    - ingredientes : List<String>
+    - decoracion : Decoracion
+    # PanDulce(nombre, precio, gramos, minutos, ingredientes, decoracion)
+    # PanDulce(original : PanDulce) <<constructor de copia>>
+    + {abstract} obtenerFamilia() : String
+    + agregarIngrediente(ingrediente : String)
+    + cambiarNombre(nombre : String)
+    + cambiarPrecio(precio : BigDecimal)
+  }
+
+  class Croissant <<PrototipoConcreto>> {
+    - Croissant(original : Croissant)
+    + clonar() : Croissant
+    + obtenerFamilia() : String
+  }
+
+  class Concha <<PrototipoConcreto>> {
+    - Concha(original : Concha)
+    + clonar() : Concha
+    + obtenerFamilia() : String
+  }
+
+  class Dona <<PrototipoConcreto>> {
+    - Dona(original : Dona)
+    + clonar() : Dona
+    + obtenerFamilia() : String
+  }
+
+  class Decoracion <<PrototipoConcreto>> {
+    - cobertura : String
+    - topping : String
+    - Decoracion(original : Decoracion)
+    + clonar() : Decoracion
+    + cambiarCobertura(cobertura : String)
+    + cambiarTopping(topping : String)
+  }
+
+  class VitrinaPrototipos <<Registro de prototipos>> {
+    - prototipos : Map<String, PanDulce>
+    + registrar(clave : String, prototipo : PanDulce)
+    + obtenerPieza(clave : String) : PanDulce
+    + hornearLote(clave : String, cantidad : int) : List<PanDulce>
+    + {static} conSurtidoDeLaCasa() : VitrinaPrototipos
+  }
+}
+
+package "com.thebear.cafeteria.casosdeuso" {
+  class CasoUsoHornearLote <<Cliente>> {
+    + ejecutar() : List<String>
+  }
+}
+
+Prototipo <|.. PanDulce
+Prototipo <|.. Decoracion
+PanDulce <|-- Croissant
+PanDulce <|-- Concha
+PanDulce <|-- Dona
+PanDulce *-- "1" Decoracion : decoracion\n<<copia profunda>>
+VitrinaPrototipos o-- "0..*" PanDulce : modelos
+CasoUsoHornearLote ..> VitrinaPrototipos : hornearLote() / obtenerPieza()
+CasoUsoHornearLote ..> PanDulce : usa (sin conocer\nla clase concreta)
+
+note right of PanDulce
+  Copia PROFUNDA: ingredientes (nueva lista)
+  y decoracion (decoracion.clonar()).
+  Copia SUPERFICIAL segura: nombre (String),
+  precio (BigDecimal), gramos y minutos (int).
+end note
+
+note bottom of VitrinaPrototipos
+  registrar() guarda un CLON del modelo:
+  cambiar el objeto original después no
+  altera la vitrina.
+end note
+@enduml

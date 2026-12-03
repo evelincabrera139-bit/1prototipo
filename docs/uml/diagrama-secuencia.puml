@@ -1,0 +1,39 @@
+@startuml diagrama-secuencia
+' =====================================================================
+' Diagrama de SECUENCIA · CU-05 Hornear un lote a partir de la pieza modelo
+' Patrón Prototype (GoF) · Cafetería The Bear
+' Exportación: diagrama-secuencia.png / diagrama-secuencia.svg
+' =====================================================================
+title Secuencia · CU-05 Hornear un lote a partir de la pieza modelo
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #F6EFE6
+  ParticipantBorderColor #6B4226
+  LifeLineBorderColor #6B4226
+  ArrowColor #2A170D
+}
+
+participant ":CasoUsoHornearLote" as Cliente <<Cliente>>
+participant ":VitrinaPrototipos" as Vitrina <<Registro de prototipos>>
+participant "Dona (modelo)" as Modelo <<PrototipoConcreto>>
+participant ":Decoracion" as Decoracion <<Prototipo anidado>>
+
+Cliente -> Vitrina : conSurtidoDeLaCasa()
+Cliente -> Vitrina : hornearLote("dona-glaseada", 4)
+loop 4 veces
+  Vitrina -> Vitrina : obtenerPieza(clave)
+  Vitrina -> Modelo : clonar()
+  Modelo -> Modelo : new Dona(this)  <<copia profunda>>
+  Modelo -> Decoracion : decoracion.clonar()
+  Decoracion --> Modelo : Decoracion nueva
+  Modelo --> Vitrina : Dona (clon independiente)
+end
+Vitrina --> Cliente : List<PanDulce> (4 clones)
+Cliente -> Cliente : personalizar solo lote[0]\n(nombre, cobertura, ingrediente)
+Cliente -> Vitrina : obtenerPieza("dona-glaseada")
+Vitrina --> Cliente : clon intacto del modelo
+note over Cliente, Decoracion
+  El cliente solo conoce PanDulce y la vitrina;
+  nunca hace new Dona(...).
+end note
+@enduml

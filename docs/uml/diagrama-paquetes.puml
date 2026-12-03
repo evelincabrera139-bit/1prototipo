@@ -1,0 +1,21 @@
+@startuml diagrama-paquetes
+' Diagrama de PAQUETES · Patrón Prototype · Cafetería The Bear
+' Exportación: diagrama-paquetes.png / diagrama-paquetes.svg
+title Diagrama de paquetes · com.thebear.cafeteria (Prototype)
+skinparam shadowing false
+package "com.thebear.cafeteria" as app {
+  [AplicacionCafeteria (main)]
+}
+package "casosdeuso" as cu {
+  [CasoDeUso + CasoUsoHornearLote]
+}
+package "prototipo" as p {
+  [VitrinaPrototipos, PanDulce, Decoracion, …]
+}
+package "util" as u {
+  [Moneda]
+}
+app ..> cu : <<usa>>
+cu ..> p : <<usa>>
+p ..> u
+@enduml
