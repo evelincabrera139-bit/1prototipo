@@ -2,7 +2,7 @@
  "patrones": {
   "infografia_patron": {
    "titulo": "Prototype",
-   "es": "Prototipo",
+   "es": "Prototipo · Patrón creacional",
    "definicion": "Especifica los tipos de objetos a crear por medio de una **instancia prototípica** y crea nuevos objetos **copiando (clonando)** este prototipo.",
    "problema": "Configurar una pieza de pan (receta, gramaje, minutos de horneado, decoración) es costoso. Para un lote de 24 donas no se quiere repetir la configuración 24 veces; además, personalizar una pieza **no debe** alterar a las demás.",
    "solucion": "`PanDulce` implementa `Prototipo<PanDulce>` con un **constructor de copia profunda** (duplica la lista de ingredientes y clona la `Decoracion`). `VitrinaPrototipos` guarda las piezas modelo y hornea lotes clonándolas.",
@@ -29,15 +29,15 @@
     ]
    ],
    "ventajas": [
-    "Crea objetos ya configurados sin conocer su clase concreta.",
-    "Evita repetir inicializaciones costosas.",
-    "Se agregan productos en tiempo de ejecución (registrar un modelo de temporada)."
+    "Reduce el tiempo y costo de creación.",
+    "Permite duplicar objetos con su estado actual.",
+    "Útil cuando se requieren muchas instancias similares.",
+    "El cliente no depende de las clases concretas."
    ],
    "desventajas": [
-    "La copia profunda debe implementarse con cuidado (referencias compartidas = errores sutiles).",
-    "Objetos con referencias circulares son difíciles de clonar.",
-    "Cada subclase debe implementar su propio clonar() y constructor de copia.",
-    "Si se olvida copiar un atributo mutable, los clones comparten estado sin que se note (por eso hay pruebas)."
+    "La clonación profunda (copiar objetos anidados) puede ser compleja.",
+    "Puede generar confusión si no se documenta bien el uso de los clones.",
+    "Cada subclase debe implementar su propio clonar()."
    ],
    "cuando": "Cuando crear un objeto es costoso o complejo y ya existe uno parecido; cuando se necesitan muchas variantes de una configuración base (plantillas, piezas de juego, documentos).",
    "cu": "CU-05 Hornear un lote a partir de la pieza modelo",
@@ -56,24 +56,24 @@
    ],
    "funcionamiento": [
     [
-     "Configurar el prototipo",
-     "Se crea UNA pieza modelo con receta, gramaje, horneado y decoración (lo costoso)."
+     "Definir la interfaz",
+     "Prototipo<T> con el método clonar()."
     ],
     [
-     "Registrarlo",
-     "La VitrinaPrototipos guarda un clon del modelo bajo una clave, p. ej. \"dona-glaseada\"."
+     "Implementar las clases concretas",
+     "Croissant, Concha y Dona heredan de PanDulce y pueden clonarse."
     ],
     [
-     "Clonar",
-     "El cliente pide piezas por clave; la vitrina llama a clonar(), que usa el constructor de copia."
+     "Sobrescribir clonar()",
+     "Cada clase crea una copia de sí misma: new Dona(this), con copia profunda de lo mutable."
     ],
     [
-     "Copiar en profundidad",
-     "Se duplica la lista de ingredientes y se clona la Decoracion; los inmutables se comparten."
+     "Usar el prototipo",
+     "La VitrinaPrototipos guarda el modelo y genera nuevas piezas por clave."
     ],
     [
      "Personalizar",
-     "Cada clon se modifica libremente: el modelo y las demás piezas no cambian."
+     "Se cambia solo lo necesario en cada clon; el modelo no cambia."
     ]
    ],
    "copias": [
@@ -102,7 +102,46 @@
      "PROFUNDA",
      "original.decoracion.clonar()."
     ]
-   ]
+   ],
+   "objetivo": "Crear nuevas piezas copiando (clonando) una pieza modelo existente, en lugar de construirlas y configurarlas desde cero.",
+   "problema_lista": [
+    "Se repite la configuración de cada pieza.",
+    "Proceso de creación lento.",
+    "Mayor consumo de recursos."
+   ],
+   "solucion_lista": [
+    "Crea copias (clones) del objeto.",
+    "Conserva el estado del original.",
+    "Rápido y eficiente; cada clon es independiente."
+   ],
+   "cuando_lista": [
+    "Cuando la creación de objetos es costosa o compleja.",
+    "Cuando necesitas muchas instancias con una configuración similar (lotes de pan).",
+    "Cuando quieres duplicar un objeto con su estado actual (p. ej., plantilla de pedido, pieza de temporada)."
+   ],
+   "consola": [
+    "Croissant de mantequilla [Hojaldre] 80 g, barniz de huevo con hojuelas de almendra - $42.00 MXN",
+    "Croissant de chocolate [Hojaldre] 80 g, baño de chocolate con hojuelas de almendra - $48.00 MXN"
+   ],
+   "aplicaciones": [
+    [
+     "Panadería",
+     "hornear lotes idénticos a partir de una pieza modelo."
+    ],
+    [
+     "Menú de temporada",
+     "registrar un modelo nuevo sin cambiar el código del cliente."
+    ],
+    [
+     "Pedidos frecuentes",
+     "copiar el pedido habitual de un cliente y ajustarlo."
+    ],
+    [
+     "Fuera de la cafetería",
+     "videojuegos (clonar enemigos), plantillas de documentos y perfiles de configuración."
+    ]
+   ],
+   "resumen": "Pieza modelo (prototipo) + copias (clones) + misma configuración (estado) = creación rápida y eficiente de nuevas piezas mediante clonación."
   }
  },
  "creditos": {
