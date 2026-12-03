@@ -87,6 +87,8 @@ cambiaron el resultado:
 - Pidió **separar los patrones en carpetas** independientes y quitar la sección de publicación en GitHub.
 - Indicó que el código se ejecutará en **Visual Studio Code**, por lo que el README incluye esos pasos.
 - Entregó los criterios de aceptación de esta actividad, que dieron origen a `CriteriosAceptacionPrototypeTest`.
+- Entregó la **infografía de referencia** de la actividad y pidió conservar las fotografías del proyecto; la
+  infografía se rehízo con esa composición (tarjetas, código, paso a paso, ejemplo práctico y resumen).
 
 Antes de entregar, un integrante del equipo debe completar esta lista **ejecutando y leyendo** el proyecto
 (no basta con confiar en el reporte automático):
